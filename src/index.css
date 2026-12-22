@@ -1,0 +1,133 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "DM Sans", system-ui, -apple-system, sans-serif;
+  --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-desk: #f5f6f0;
+  --color-desk-deep: #eceee6;
+  --color-paper: #ffffff;
+  --color-paper-muted: #fafaf7;
+  --color-ink: #1f201d;
+  --color-ink-soft: #54554f;
+  --color-ink-muted: #84847d;
+  --color-line: #e9e8e2;
+  --color-line-strong: #d5d4cd;
+  --color-sage: #5c7a61;
+  --color-sage-soft: #edf2ed;
+  --color-crimson: #b03a35;
+  --color-ochre: #b58d3d;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    background-color: var(--color-desk);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::selection {
+    background-color: rgba(92, 122, 97, 0.18);
+    color: var(--color-ink);
+  }
+}
+
+.desk-canvas {
+  background-color: var(--color-desk);
+}
+
+.window-shadow {
+  box-shadow:
+    0 2px 6px rgba(31, 32, 29, 0.03),
+    0 18px 46px -12px rgba(31, 32, 29, 0.1),
+    0 32px 64px -24px rgba(31, 32, 29, 0.06);
+}
+
+.note-shadow {
+  box-shadow:
+    0 2px 5px rgba(31, 32, 29, 0.04),
+    0 14px 30px -10px rgba(85, 76, 48, 0.16);
+}
+
+.icon-blend {
+  mix-blend-mode: multiply;
+  filter: drop-shadow(0 6px 10px rgba(38, 42, 34, 0.08));
+}
+
+.icon-blend-dragging {
+  mix-blend-mode: multiply;
+  filter: drop-shadow(0 16px 22px rgba(38, 42, 34, 0.16));
+}
+
+.soft-scroll::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+.soft-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.soft-scroll::-webkit-scrollbar-thumb {
+  background: rgba(132, 132, 125, 0.3);
+  border-radius: 9999px;
+}
+
+.soft-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(84, 85, 79, 0.5);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@keyframes windowIn {
+  from {
+    opacity: 0;
+    transform: scale(0.97) translateY(5px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.animate-window-in {
+  animation: windowIn 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes subtleRing {
+  0%, 100% {
+    transform: rotate(0deg);
+  }
+  20% {
+    transform: rotate(-5deg);
+  }
+  40% {
+    transform: rotate(5deg);
+  }
+  60% {
+    transform: rotate(-3deg);
+  }
+  80% {
+    transform: rotate(3deg);
+  }
+}
+
+.animate-ring {
+  animation: subtleRing 520ms ease-in-out;
+}

@@ -1,0 +1,6 @@
+{
+  "name": "Charvitha — Interactive Portfolio",
+  "description": "A cozy, hand-painted interactive desktop portfolio with draggable icons, floating windows, live creative coding experiments, and a sunlit studio room.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
